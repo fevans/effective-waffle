@@ -15,3 +15,20 @@ jobs:
           echo "Actor: $GITHUB_ACTOR"
           echo "Event: $GITHUB_EVENT_NAME"
           echo "Runner OS: $RUNNER_OS"
+          
+      - name: Generate build metadata
+        id: metadata
+        run: |
+          BUILD_DATE=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
+          BUILD_NUMBER=$GITHUB_RUN_NUMBER
+          VERSION_TAG=${GITHUB_REF#refs/tags/}
+    
+          echo "BUILD_DATE=$BUILD_DATE" >> $GITHUB_ENV
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> $GITHUB_ENV
+          echo "VERSION_TAG=$VERSION_TAG" >> $GITHUB_ENV
+    
+      - name: Use generated variables
+        run: |
+          echo "Build Date: $BUILD_DATE"
+          echo "Build Number: $BUILD_NUMBER"
+          echo "Version: $VERSION_TAG"
